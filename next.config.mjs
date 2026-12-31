@@ -1,4 +1,8 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { validateProductionUrls } from "./scripts/validateProductionEnv.mjs";
+
+const projectDir = path.dirname(fileURLToPath(import.meta.url));
 
 if (process.env.NODE_ENV === "production") {
   validateProductionUrls(process.env, [
@@ -12,6 +16,10 @@ const uiAssetUrl = uiAssetBaseUrl ? new URL(uiAssetBaseUrl) : null;
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Pin the workspace root to this project so a stray lockfile elsewhere is ignored.
+  turbopack: {
+    root: projectDir,
+  },
   // Canonical and hreflang links must be in the initial HTML head.
   htmlLimitedBots: /.*/,
   async redirects() {
