@@ -1,0 +1,376 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
+  --site-max-width: 1440px;
+  --site-gutter: 16px;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --site-gutter: 24px;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --site-gutter: 40px;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-poppins), Arial, Helvetica, sans-serif;
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-poppins), Arial, Helvetica, sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body:has([data-search-results]) {
+  overflow-x: clip;
+}
+
+main:has(> [data-search-results]) {
+  min-height: 0;
+}
+
+main:has(> [data-search-results]) + footer {
+  margin-top: 0;
+}
+
+main:has(> [data-pending-search]) > :not([data-pending-search]) {
+  display: none;
+}
+
+html:has([data-search-filter-drawer][open]) {
+  overflow: hidden;
+}
+
+html[dir="rtl"] body {
+  text-align: right;
+}
+
+html[dir="rtl"] .site-container {
+  direction: rtl;
+}
+
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+
+html[dir="rtl"] svg:is(.lucide-chevron-right, .lucide-chevron-left, .lucide-arrow-right, .lucide-arrow-left) {
+  scale: -1 1;
+}
+
+html[lang="ar"] body {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+html[lang="ar"] :is(h1, h2, h3, p, a, button, span) {
+  letter-spacing: normal;
+}
+
+* {
+  min-width: 0;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+}
+
+button,
+a {
+  transition-property: color, background-color, border-color, opacity, box-shadow;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+
+button,
+[role="button"],
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+@layer base {
+  :where(
+    a[href],
+    button,
+    select,
+    summary,
+    input[type="button"],
+    input[type="submit"],
+    input[type="reset"],
+    input[type="checkbox"],
+    input[type="radio"],
+    input[type="file"],
+    label[for],
+    label:has(input:is([type="checkbox"], [type="radio"], [type="file"]):enabled),
+    [role="button"],
+    [role="link"],
+    [role="tab"],
+    [role="menuitem"],
+    [role="option"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="switch"]
+  ):not(:disabled):not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :where(input[type="file"]):not(:disabled):not([aria-disabled="true"])::file-selector-button {
+    cursor: pointer;
+  }
+
+  :where(:disabled, [aria-disabled="true"]) {
+    cursor: not-allowed;
+  }
+}
+
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+.site-container {
+  width: min(calc(100% - (var(--site-gutter) * 2)), var(--site-max-width));
+  margin-inline: auto;
+}
+
+/* Add this block to your src/app/globals.css */
+
+@keyframes scroll-up {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+@keyframes scroll-down {
+  from {
+    transform: translateY(-50%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.animate-scroll-up {
+  animation: scroll-up linear infinite;
+}
+
+.animate-scroll-down {
+  animation: scroll-down linear infinite;
+}
+
+.gic-home-hero-slide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transform: scale(1);
+  will-change: opacity, transform;
+}
+
+.gic-home-hero-slide--previous {
+  opacity: 1;
+}
+
+.gic-home-hero-slide--active {
+  z-index: 1;
+  opacity: 1;
+  animation-duration: 1100ms;
+  animation-timing-function: ease;
+  animation-fill-mode: both;
+}
+
+.gic-home-hero-slide--active.gic-home-hero-slide--fade {
+  animation-name: gic-home-hero-fade-in;
+}
+
+.gic-home-hero-slide--active.gic-home-hero-slide--slide-left {
+  animation-name: gic-home-hero-slide-left-in;
+}
+
+.gic-home-hero-slide--active.gic-home-hero-slide--zoom {
+  animation-name: gic-home-hero-zoom-in;
+}
+
+.gic-home-hero-slide--active.gic-home-hero-slide--slide-up {
+  animation-name: gic-home-hero-slide-up-in;
+}
+
+@keyframes gic-home-hero-fade-in {
+  from {
+    opacity: 0;
+    transform: scale(1.01);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gic-home-hero-slide-left-in {
+  from {
+    opacity: 0;
+    transform: translateX(24px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes gic-home-hero-zoom-in {
+  from {
+    opacity: 0;
+    transform: scale(1.08);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes gic-home-hero-slide-up-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(1.02);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gic-home-hero-slide--active {
+    animation: none;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes popIn {
+  0% { opacity: 0; transform: scale(0.5); }
+  70% { transform: scale(1.08); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes gic-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.gic-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #e8eef6;
+}
+
+.gic-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.72),
+    transparent
+  );
+  animation: gic-shimmer 1.45s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gic-skeleton::after {
+    animation: none;
+  }
+}
+
+.category-type-viewport {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 76%,
+    rgba(0, 0, 0, 0.7) 88%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 7%,
+    #000 76%,
+    rgba(0, 0, 0, 0.7) 88%,
+    transparent 100%
+  );
+}
+
+.category-type-card {
+  transform-origin: center;
+  transition:
+    transform 220ms ease,
+    opacity 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.category-type-card:hover {
+  transform: scale(1.04);
+}
+
+/* Keep technical values readable inside Arabic listing and onboarding forms. */
+html[dir="rtl"] [data-localized-form] :is(input, textarea)[dir="ltr"],
+html[dir="rtl"] [data-localized-form] [dir="ltr"] input {
+  text-align: left;
+}
+
+html[dir="rtl"] [data-localized-form] .text-left {
+  text-align: start;
+}
+
+html[dir="rtl"] [data-localized-form] .text-right {
+  text-align: end;
+}

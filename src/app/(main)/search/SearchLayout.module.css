@@ -1,0 +1,66 @@
+.layout {
+  --filter-top: calc(136px + 1rem);
+  background: #f5f7fb;
+}
+
+:global([data-navbar-hidden] ~ main) .layout {
+  --filter-top: 1rem;
+}
+
+.sidebar {
+  display: none;
+}
+
+.drawer {
+  position: fixed;
+  inset: 0;
+  margin: 0;
+  margin-inline-start: auto;
+  width: min(100%, 390px);
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  overflow: hidden;
+}
+
+.drawer::backdrop {
+  background: rgb(16 24 40 / 50%);
+}
+
+@media (min-width: 64rem) and (min-height: 28rem) {
+  .grid {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .grid .drawerTrigger {
+    display: none;
+  }
+
+  .sidebar {
+    position: relative;
+    display: block;
+  }
+
+  /* The results set the grid height, even when every filter is expanded. */
+  .sidebarTrack {
+    position: absolute;
+    inset: 0;
+  }
+
+  .sidebarPanel {
+    position: sticky;
+    top: var(--filter-top);
+    display: flex;
+    flex-direction: column;
+    max-height: min(100%, calc(100dvh - var(--filter-top) - 1rem));
+    overflow: hidden;
+  }
+}
+
+@media (min-width: 80rem) and (min-height: 28rem) {
+  .grid {
+    grid-template-columns: 230px minmax(0, 1fr);
+  }
+}
