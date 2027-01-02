@@ -1258,6 +1258,9 @@ const SellerProfilePage = ({ initialData, initialLanguage }) => {
   });
   const [activeTopListingAdIndex, setActiveTopListingAdIndex] = useState(0);
 
+  // The selected country picks the dealer's office and cars for that country
+  // (e.g. AutoMax UAE vs KSA); dealers with no cars there show everything.
+  const selectedCountryName = selectedCountry?.name || "";
   const query = useMemo(
     () => ({
       page: Number(searchParams.get("page") || 1),
@@ -1266,8 +1269,9 @@ const SellerProfilePage = ({ initialData, initialLanguage }) => {
       condition: searchParams.get("condition") || "all",
       sort: searchParams.get("sort") || "newest",
       limit: PUBLIC_SELLER_PAGE_SIZE,
+      ...(selectedCountryName ? { country: selectedCountryName } : {}),
     }),
-    [searchParams],
+    [searchParams, selectedCountryName],
   );
 
   const profileKey = JSON.stringify([sellerId, language, isAuthenticated, user?._id || user?.id]);
